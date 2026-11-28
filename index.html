@@ -294,6 +294,15 @@ summary {
     font-size: 20px;
   }
 }
+.badge {
+  display: inline-block;
+  background-color: #2c3e50;
+  color: white;
+  font-size: 14px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
 </style>
 </head>
 <body>
@@ -315,6 +324,11 @@ summary {
   <a href="#lessons" class="sheikh-link" data-sheikh="all">كل الدروس</a>
   <a href="#lessons" class="sheikh-link" data-sheikh="mustapha">الشيخ مصطفى عمر جوب</a>
   <a href="#lessons" class="sheikh-link" data-sheikh="sire-kane">أستاذ محمد سيرين كان</a>
+
+  <div class="menu-title">حسب النوع</div>
+<a href="#lessons" class="type-link" data-type="all">الكل</a>
+<a href="#lessons" class="type-link" data-type="dars">الدروس</a>
+<a href="#lessons" class="type-link" data-type="khutba">الخطب</a>
 </aside>
 
 <div class="top-area">
@@ -350,6 +364,14 @@ summary {
 <h2 id="lessons">دروس التفسير</h2>
 <input type="text" id="searchInput" placeholder="ابحث بالسورة أو التاريخ أو اسم الشيخ...">
 <p id="filterInfo" class="filter-info"></p>
+
+<div class="lesson" data-sheikh="mustapha" data-type="khutba" data-keywords="خطبة الجمعة كيفية غسل الميت">
+  <span class="badge">خطبة</span>
+  <h3>خطبة:كيفية الغسل الميت  </h3>
+  <div class="sheikh">الشيخ مصطفى عمر جوب</div>
+  <div class="date">27/نوفمبر2026</div>
+<iframe loading="laze" width="-100%" height="315" src="https://www.youtube.com/embed/rhopeRr9W14?si=WDoxBN4vdltigkbH" title=" كيفية غسل الميت" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
 
 <div class="lesson" data-sheikh="mustapha" data-keywords="ثمود هود صالح">
 <h3>تفسير سورة هود: الآيات 61 إلى 68</h3>
@@ -397,12 +419,21 @@ const searchInput = document.getElementById("searchInput");
 const lessons = document.querySelectorAll(".lesson");
 const filterInfo = document.getElementById("filterInfo");
 let currentSheikh = "all";
+let currentType = "all";
+let sheikhLabel = "";
+let typeLabel = "";
 
 function applyFilters() {
   const words = normalize(searchInput.value.trim()).split(/\s+/).filter(Boolean);
 
   lessons.forEach(function (lesson) {
     const sheikhOk = currentSheikh === "all" || lesson.dataset.sheikh === currentSheikh;
+
+    const isKhutba = lesson.dataset.type === "khutba";
+    const typeOk =
+      currentType === "all" ||
+      (currentType === "khutba" && isKhutba) ||
+      (currentType === "dars" && !isKhutba);
 
     const title = lesson.querySelector("h3").textContent;
     const dateEl = lesson.querySelector(".date");
@@ -416,9 +447,33 @@ function applyFilters() {
       return searchable.includes(word);
     });
 
-    lesson.style.display = (sheikhOk && searchOk) ? "block" : "none";
+    lesson.style.display = (sheikhOk && typeOk && searchOk) ? "block" : "none";
   });
+
+  const parts = [];
+  if (currentSheikh !== "all") parts.push(sheikhLabel);
+  if (currentType !== "all") parts.push(typeLabel);
+  filterInfo.textContent = parts.join(" · ");
 }
+
+searchInput.addEventListener("input", applyFilters);
+
+document.querySelectorAll(".sheikh-link").forEach(function (link) {
+  link.addEventListener("click", function () {
+    currentSheikh = link.dataset.sheikh;
+    sheikhLabel = link.textContent.trim();
+    applyFilters();
+  });
+});
+
+document.querySelectorAll(".type-link").forEach(function (link) {
+  link.addEventListener("click", function () {
+    currentType = link.dataset.type;
+    typeLabel = link.textContent.trim();
+    applyFilters();
+  });
+}); 
+
 
 searchInput.addEventListener("input", applyFilters);
 
