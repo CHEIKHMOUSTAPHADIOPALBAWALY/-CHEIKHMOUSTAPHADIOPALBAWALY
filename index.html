@@ -335,7 +335,7 @@ summary {
   <p class="tagline">༺ هَذَا مَوْقِعُ الْقُرْآنِ وَالتَّفْسِيرِ ༻</p>
   <div class="top-main">
     <img src="poster.jpg" alt="مجالس التفسير - JOTAYU-TAFSIR" class="poster">
-    <a class="banner" href="https://www.youtube.com/@manar-sn" target="_blank" rel="noopener">✧ انْـضَـمَّ إلـى قَـنَـاتِـنَـا الـرَّسْـمِـيَّـةِ عَـلَـى يـوتـيـوب 𝐌𝐚𝐧𝐚𝐫 𝐬𝐧 ✧</a>
+    <a class="banner" href=" http://www.youtube.com/@CHEIKHMOUSTAPHADIOPALBAWALY" target="_blank" rel="noopener">✧ انْـضَـمَّ إلـى قَـنَـاتِـنَـا الـرَّسْـمِـيَّـةِ عَـلَـى يـوتـيـوب 𝐌𝐚𝐧𝐚𝐫 𝐬𝐧 ✧</a>
   </div>
 </div>
 
@@ -361,16 +361,16 @@ summary {
   </div>
 </div>
 
-<h2 id="lessons">دروس التفسير</h2>
+<h2 id="lessons">الدروس والخطب</h2>
 <input type="text" id="searchInput" placeholder="ابحث بالسورة أو التاريخ أو اسم الشيخ...">
 <p id="filterInfo" class="filter-info"></p>
 
 <div class="lesson" data-sheikh="mustapha" data-type="khutba" data-keywords="خطبة الجمعة كيفية غسل الميت">
   <span class="badge">خطبة</span>
-  <h3>خطبة:كيفية الغسل الميت  </h3>
+  <h3>خطبة: كيفية غسل الميت  </h3>
   <div class="sheikh">الشيخ مصطفى عمر جوب</div>
-  <div class="date">27/نوفمبر2026</div>
-<iframe loading="laze" width="-100%" height="315" src="https://www.youtube.com/embed/rhopeRr9W14?si=WDoxBN4vdltigkbH" title=" كيفية غسل الميت" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="date"> الجمعة/27/نوفمبر2026 </div>
+<iframe loading="lazy" width="100%" height="315" src="https://www.youtube.com/embed/rhopeRr9W14?si=WDoxBN4vdltigkbH" title=" كيفية غسل الميت" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 <div class="lesson" data-sheikh="mustapha" data-keywords="ثمود هود صالح">
@@ -395,7 +395,8 @@ summary {
 <h2 id="links">روابط وصور</h2>
 <ul>
   <li>
-    <a href="https://www.youtube.com/@manar-sn" target="_blank" rel="noopener">✧ انْـضَـمَّ إلـى قَـنَـاتِـنَـا الـرَّسْـمِـيَّـةِ عَـلَـى يـوتـيـوب 𝐌𝐚𝐧𝐚𝐫 𝐬𝐧 ✧</a>
+   
+    <a href=" http://www.youtube.com/@CHEIKHMOUSTAPHADIOPALBAWALY" target="_blank" rel="noopener">✧ انْـضَـمَّ إلـى قَـنَـاتِـنَـا الـرَّسْـمِـيَّـةِ عَـلَـى يـوتـيـوب 𝐌𝐚𝐧𝐚𝐫 𝐬𝐧 ✧</a>
     <br>
     لمتابعة أحدث الدروس والتفسير والخطب الدينية لفضيلة الشيخ مصطفى عمر جوب (Cheikh Moustahpa Omar Diop)
   </li>
@@ -473,17 +474,6 @@ document.querySelectorAll(".type-link").forEach(function (link) {
     applyFilters();
   });
 }); 
-
-
-searchInput.addEventListener("input", applyFilters);
-
-document.querySelectorAll(".sheikh-link").forEach(function (link) {
-  link.addEventListener("click", function () {
-    currentSheikh = link.dataset.sheikh;
-    filterInfo.textContent = currentSheikh === "all" ? "" : "دروس: " + link.textContent.trim();
-    applyFilters();
-  });
-});
 
 const menuBtn = document.getElementById("menuBtn");
 const closeBtn = document.getElementById("closeBtn");
